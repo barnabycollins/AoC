@@ -1,6 +1,6 @@
-import { readFile } from "fs/promises";
+import { parseInput } from "../shared/readFile.js";
 
-const programme = String(await readFile("./input.txt")).split("\n")[0];
+const programme = (await parseInput())[0];
 
 const sequence = "roygbv".split("");
 const seqLength = sequence.length;

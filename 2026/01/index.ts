@@ -1,11 +1,8 @@
-import { readFile } from "fs/promises";
+import { parseInput } from "../shared/readFile.js";
 
 const PART = 2 as 1 | 2;
 
-const input = String(await readFile("./input.txt"))
-  .split("\n")
-  .filter((v) => v !== "")
-  .map((v) => parseInt(v, 10));
+const input = (await parseInput()).map((v) => parseInt(v, 10));
 
 const counts = new Map<number, number>();
 
