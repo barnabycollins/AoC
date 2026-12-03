@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
-export async function parseInput(fileName = "input.txt") {
-  return String(await readFile(`./${fileName}`))
+export async function parseInput(fileName = "input") {
+  return String(await readFile(`./${fileName}.txt`))
     .split("\n")
     .filter((v) => v !== "");
 }
