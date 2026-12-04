@@ -1,4 +1,4 @@
-import { parseInput } from "../shared/readFile.js";
+import { parseInput } from "../shared/parseInput.ts";
 
 const PART = 2 as 1 | 2;
 

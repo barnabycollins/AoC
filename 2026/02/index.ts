@@ -1,4 +1,4 @@
-import { parseInput } from "../shared/readFile.js";
+import { parseInput } from "../shared/parseInput.ts";
 
 const programme = (await parseInput())[0];
 
