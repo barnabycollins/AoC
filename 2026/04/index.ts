@@ -1,7 +1,13 @@
 import { parseInput } from "../shared/parseInput.ts";
 import { range } from "../shared/range.ts";
 
-const barcodes = await parseInput();
+let barcodes = await parseInput();
+
+const PART = 2 as 1 | 2;
+
+// if part 2, merge all lines into a single line instead
+if (PART === 2) barcodes = [barcodes.reduce((acc, cur) => acc + cur, "")];
+
 let totalInstructions = 0;
 
 for (const barcode of barcodes) {
