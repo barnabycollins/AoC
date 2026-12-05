@@ -20,7 +20,7 @@ for (const barcode of barcodes) {
 
   // attempt to fit sequence lengths up to the length of the barcode (which should always fit)
   for (const sequenceLength of range(1, barcode.length + 1)) {
-    const factorisedNonQuestionMarks = new Map<number, string>();
+    const sequencePositionMap = new Map<number, string>();
 
     // assume sequence fits until we find out otherwise
     let sequenceFits = true;
@@ -29,21 +29,17 @@ for (const barcode of barcodes) {
       // for each character in nonQuestionMarks, identify the position it would occupy in a repeating sequence of length sequenceLength
       const positionInRepeatingSequence = charEntry.pos % sequenceLength;
 
-      // check for an entry in factorisedNonQuestionMarks that already needs to occupy that position in the repeating sequence
-      const mapEntry = factorisedNonQuestionMarks.get(
-        positionInRepeatingSequence,
-      );
+      // check for an entry that already needs to occupy that position in the repeating sequence
+      const mapEntry = sequencePositionMap.get(positionInRepeatingSequence);
 
-      // if an entry exists and doesn't match the character we're trying to add, we know the sequence length won't work
+      // if a character already needs to occupy that position and doesn't match the character we're trying to add, we know the sequence length won't work
       if (mapEntry && mapEntry !== charEntry.char) {
         sequenceFits = false; // store that the sequence doesn't fit
         break; // stop enumerating characters at this sequence length - we know it won't work
       } else {
-        // either no other character already needs to occupy that position, or the character already there matches
-        factorisedNonQuestionMarks.set(
-          positionInRepeatingSequence,
-          charEntry.char,
-        );
+        // either no other character already needs to occupy that position, or the character already there matches -
+        // store it in sequencePositionMap and check the next character
+        sequencePositionMap.set(positionInRepeatingSequence, charEntry.char);
       }
     }
 
@@ -55,4 +51,4 @@ for (const barcode of barcodes) {
   }
 }
 
-console.log(`PART 1: ${totalInstructions}`);
+console.log(`PART ${PART}: ${totalInstructions}`);
